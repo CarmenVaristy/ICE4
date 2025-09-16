@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      background: #ffffffcc;
+      padding: 60px 50px;
+      border-radius: 25px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+      width: 450px;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      color: #ff4081;
+      font-size: 40px;
+    }
+
+    p {
+      font-size: 20px;
+      color: #333;
+      margin: 15px 0;
+    }
+
+    input {
+      padding: 15px;
+      font-size: 20px;
+      width: 150px;
+      margin-right: 15px;
+      border-radius: 12px;
+      border: 2px solid #ff4081;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #4caf50;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      background: #4caf50;
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    button:disabled {
+      background: grey;
+      cursor: not-allowed;
+    }
+
+    #resetBtn {
+      margin-top: 20px;
+      background: #ff4081;
+    }
+
+    #resetBtn:hover {
+      background: #e73370;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 22px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Guess the Number!</h1>
+    <p>I'm thinking of a number between <strong>1 and 10</strong>.</p>
+    <input type="number" id="guessInput" placeholder="Enter your guess" min="1" max="10">
+    <button id="guessBtn">Guess</button>
+    <p id="result"></p>
+    <button id="resetBtn">Play Again</button>
+  </div>
+
+  <script>
+    let randomNumber = Math.floor(Math.random() * 10) + 1;
+
+    const guessInput = document.getElementById('guessInput');
+    const guessBtn = document.getElementById('guessBtn');
+    const result = document.getElementById('result');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function checkGuess() {
+      const guess = Number(guessInput.value);
+      if (!guess || guess < 1 || guess > 10) {
+        result.textContent = '❌ Enter a number between 1 and 10!';
+        result.style.color = '#ff4081';
+      } else if (guess === randomNumber) {
+        result.textContent = `🎉 Correct! The number was ${randomNumber}.`;
+        result.style.color = '#4caf50';
+        guessBtn.disabled = true;
+      } else if (guess < randomNumber) {
+        result.textContent = '⬆ Too low!';
+        result.style.color = '#ff9800';
+      } else {
+        result.textContent = '⬇ Too high!';
+        result.style.color = '#ff9800';
+      }
+    }
+
+    guessBtn.addEventListener('click', checkGuess);
+
+    guessInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkGuess();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      randomNumber = Math.floor(Math.random() * 10) + 1;
+      guessBtn.disabled = false;
+      result.textContent = '';
+      guessInput.value = '';
+      guessInput.focus();
+    });
+  </script>
+</body>
+</html>
